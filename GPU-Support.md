@@ -5,16 +5,28 @@ Complete guide to GPU acceleration in Shimmy.
 ## 🚀 Supported GPU Types
 
 ### ✅ NVIDIA CUDA
-- **Status**: Full support with `--features llama`
+- **Status**: Full support with `--features llama-cuda`
 - **Requirements**: CUDA toolkit, NVIDIA GPU with compute capability 5.0+
 - **Performance**: Significant acceleration for inference
 - **Automatic Detection**: Models automatically use available VRAM
 
+### ✅ NVIDIA CUDA + MOE
+- **Status**: Hybrid CPU/GPU processing with `--features llama-cuda,moe`
+- **Benefits**: Run 70B+ models on limited VRAM systems
+- **Configuration**: `--cpu-moe --n-cpu-moe 8` for optimal layer distribution
+- **Use Case**: Large models that exceed GPU memory capacity
+
 ### ✅ Apple Metal
 - **Status**: Automatic on macOS
-- **Support**: Apple Silicon (M1/M2) and discrete AMD/NVIDIA GPUs
+- **Support**: Apple Silicon (M1/M2/M3) and discrete AMD/NVIDIA GPUs
 - **Performance**: Native Metal acceleration 
 - **Configuration**: No setup required
+
+### ✅ MOE Hybrid Processing
+- **Status**: Available with `--features moe` 
+- **Technology**: Mixture of Experts CPU offloading
+- **Benefits**: Memory-efficient processing of large models
+- **Smart Distribution**: Automatically places layers on optimal hardware
 
 ### ✅ CPU Fallback
 - **Status**: Always available
@@ -43,11 +55,14 @@ nvcc --version
 
 ### 3. Build Shimmy with CUDA
 ```bash
-# From source
-cargo build --release --features llama
+# CUDA only
+cargo install shimmy --features llama-cuda
 
-# Or install with cargo
-cargo install shimmy --features llama
+# CUDA + MOE hybrid (recommended for large models)
+cargo install shimmy --features llama-cuda,moe
+
+# From source
+cargo build --release --features llama-cuda,moe
 ```
 
 ### 4. Verify GPU Usage
@@ -74,6 +89,44 @@ shimmy generate model-name --prompt "Test" --max-tokens 5
 
 # Look for Metal GPU initialization messages
 ```
+
+## 🧠 MOE (Mixture of Experts) Setup
+
+### What is MOE?
+MOE enables running large models (70B+) on consumer hardware by intelligently distributing model layers across GPU and CPU:
+- **Hot layers** (frequently used) → GPU for speed
+- **Cold layers** (less frequent) → CPU to save VRAM
+- **Automatic optimization** based on model architecture and available hardware
+
+### Enable MOE
+```bash
+# Install with MOE support
+cargo install shimmy --features moe
+
+# Start server with MOE enabled
+shimmy serve --cpu-moe --n-cpu-moe 8
+
+# Combine with CUDA for hybrid processing
+cargo install shimmy --features llama-cuda,moe
+shimmy serve --cpu-moe --n-cpu-moe 8 --gpu-backend cuda
+```
+
+### MOE Configuration
+```bash
+# Number of CPU MOE layers (adjust based on VRAM)
+--n-cpu-moe 4    # Conservative (more GPU layers)
+--n-cpu-moe 8    # Balanced (default)
+--n-cpu-moe 16   # Aggressive (more CPU layers)
+
+# Enable CPU MOE processing
+--cpu-moe        # Required flag to activate MOE
+```
+
+### When to Use MOE
+- **Large models**: 70B parameters or more
+- **Limited VRAM**: Less than required for full GPU processing
+- **Cost optimization**: Reduce GPU memory requirements
+- **Mixed workloads**: Balance speed vs memory efficiency
 
 ## 🐳 Docker GPU Support
 

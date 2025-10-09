@@ -42,8 +42,14 @@ curl -L https://github.com/Michael-A-Kuykendall/shimmy/releases/latest/download/
 # Basic installation
 cargo install shimmy
 
-# With GPU support (CUDA/Metal)
-cargo install shimmy --features llama
+# With MOE CPU offloading (recommended)
+cargo install shimmy --features moe
+
+# With CUDA + MOE hybrid processing
+cargo install shimmy --features llama-cuda,moe
+
+# All features (GPU + MOE)
+cargo install shimmy --features gpu,moe
 ```
 
 #### Homebrew (macOS)

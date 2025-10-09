@@ -10,10 +10,10 @@ Welcome to the **Shimmy** documentation wiki - your comprehensive guide to the 5
 - [Configuration](Configuration) - Configure shimmy for your needs
 
 ### Features
-- [Model Discovery](Model-Discovery) - Auto-discover GGUF and Ollama models
-- [GPU Support](GPU-Support) - CUDA and Metal acceleration
-- [API Compatibility](API-Compatibility) - OpenAI API compatibility
-- [Docker Deployment](Docker-Deployment) - Container deployment guide
+- [GPU Support](GPU-Support) - CUDA, Metal, and MOE hybrid acceleration
+- MOE Support - Mixture of Experts CPU/GPU offloading *(documentation coming soon)*
+- Model Filtering - Smart LLM-only model discovery *(documentation coming soon)*
+- OpenAI API - Full compatibility with existing tools *(documentation coming soon)*
 
 ### Development
 - [Building from Source](Building-from-Source) - Compile shimmy yourself
@@ -28,14 +28,15 @@ Welcome to the **Shimmy** documentation wiki - your comprehensive guide to the 5
 
 ## 🎯 What is Shimmy?
 
-Shimmy is a **5MB Ollama alternative** that provides:
+Shimmy is a **lightweight Ollama alternative** that provides:
 
-- ✅ **OpenAI API compatibility** - drop-in replacement
-- ✅ **Multi-model support** - GGUF and Ollama model discovery
-- ✅ **GPU acceleration** - CUDA and Metal support
-- ✅ **Docker ready** - containerized deployment
+- ✅ **OpenAI API compatibility** - drop-in replacement for existing tools
+- ✅ **MOE CPU offloading** - run 70B+ models on consumer hardware
+- ✅ **Smart model filtering** - automatically excludes non-LLM models
+- ✅ **Multi-GPU support** - CUDA, Metal, Vulkan, OpenCL acceleration
+- ✅ **Release gate quality** - 6-gate validation ensures reliability
 - ✅ **Cross-platform** - Windows, macOS, Linux binaries
-- ✅ **Lightweight** - 5MB binary vs 500MB+ alternatives
+- ✅ **Lightweight** - sub-10MB binary vs 500MB+ alternatives
 
 ## 📦 Quick Install
 
@@ -47,8 +48,11 @@ chmod +x shimmy
 # Windows
 curl -L https://github.com/Michael-A-Kuykendall/shimmy/releases/latest/download/shimmy.exe -o shimmy.exe
 
-# With Rust/Cargo
-cargo install shimmy
+# With Rust/Cargo (recommended - includes MOE)
+cargo install shimmy --features moe
+
+# CUDA + MOE for NVIDIA GPUs
+cargo install shimmy --features llama-cuda,moe
 ```
 
 ## 🔗 External Links
