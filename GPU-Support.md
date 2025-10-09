@@ -17,10 +17,12 @@ Complete guide to GPU acceleration in Shimmy.
 - **Use Case**: Large models that exceed GPU memory capacity
 
 ### ✅ Apple Metal
-- **Status**: Automatic on macOS
+- **Status**: Automatic on macOS via llama.cpp Metal backend
 - **Support**: Apple Silicon (M1/M2/M3) and discrete AMD/NVIDIA GPUs
-- **Performance**: Native Metal acceleration 
+- **Performance**: Metal GPU acceleration through battle-tested llama.cpp
 - **Configuration**: No setup required
+
+> **📝 MLX Backend Status**: Native MLX integration is in development. Currently, Apple Silicon acceleration comes through llama.cpp's Metal backend, which provides excellent performance for GGUF models. Future MLX backend will support .npz MLX-native models.
 
 ### ✅ MOE Hybrid Processing
 - **Status**: Available with `--features moe` 
