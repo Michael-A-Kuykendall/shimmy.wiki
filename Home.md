@@ -15,6 +15,13 @@ Welcome to the **Shimmy** documentation wiki - your comprehensive guide to the 5
 - Model Filtering - Smart LLM-only model discovery *(documentation coming soon)*
 - OpenAI API - Full compatibility with existing tools *(documentation coming soon)*
 
+### 🔬 Shimmy Vision (NEW)
+- [Shimmy Vision](Shimmy-Vision) - Local AI vision API overview
+- [Quick Start](Shimmy-Vision-Quick-Start) - Get Vision running in 5 minutes
+- [API Reference](Shimmy-Vision-API) - Complete endpoint documentation
+- [Analysis Modes](Shimmy-Vision-Modes) - OCR, Layout, Web, Brief, Full
+- [Troubleshooting](Shimmy-Vision-Troubleshooting) - Common issues and solutions
+
 ### Development
 - [Building from Source](Building-from-Source) - Compile shimmy yourself
 - [Contributing](Contributing) - How to contribute to shimmy
@@ -37,6 +44,7 @@ Shimmy is a **lightweight Ollama alternative** that provides:
 - ✅ **Release gate quality** - 6-gate validation ensures reliability
 - ✅ **Cross-platform** - Windows, macOS, Linux binaries
 - ✅ **Lightweight** - sub-10MB binary vs 500MB+ alternatives
+- ✅ **Vision API** - AI-powered OCR, layout analysis, web scraping
 
 ## 📦 Quick Install
 
