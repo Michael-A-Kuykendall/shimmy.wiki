@@ -63,11 +63,11 @@ curl -v http://127.0.0.1:11435/api/vision \
 
 // ❌ Wrong - missing license
 {
-  "url": "https://example.com"
+{"url": "https://example.com"}
 }
 ```
 
-**Get a License**: Visit [shimmyvision.ai](https://shimmyvision.ai) to purchase.
+**Get a License**: [Purchase a license](https://buy.stripe.com/aFa6oz0WpbxldDJ5lY7N602) to get started.
 
 ---
 
@@ -92,7 +92,7 @@ curl -X POST "https://api.keygen.sh/v1/accounts/YOUR_ACCOUNT/licenses/actions/va
 **Solutions**:
 | Error Message | Solution |
 |---------------|----------|
-| "License expired" | Renew at [shimmyvision.ai](https://shimmyvision.ai) |
+| "License expired" | [Renew your license](https://buy.stripe.com/aFa6oz0WpbxldDJ5lY7N602) |
 | "License suspended" | Contact [support](https://targetedwebresults.com/#contact) |
 | "Invalid license" | Check for typos in license key |
 | "Missing entitlement" | Upgrade to Vision-enabled plan |
