@@ -1,0 +1,100 @@
+**Languages:** [简体中文](Airframe-Engine-zh-CN) · [繁體中文](Airframe-Engine-zh-TW)
+
+# Airframe Engine
+
+Airframe is the GPU inference engine powering Shimmy v2.0. It is written entirely in Rust with WGSL compute shaders running via WebGPU (wgpu).
+
+---
+
+## Why Airframe?
+
+Previous versions of Shimmy used llama.cpp as the inference backend. Airframe replaces it with a pure-Rust implementation that removes all C++ toolchain requirements and brings GPU acceleration to any machine with a WebGPU-capable adapter.
+
+| | llama.cpp (v1.x) | Airframe (v2.0) |
+|---|---|---|
+| Language | C++ + Rust FFI | Pure Rust |
+| GPU API | CUDA / Vulkan / OpenCL / MLX | WebGPU (wgpu) |
+| Build requirement | C++ toolchain, GPU SDKs | `cargo build` only |
+| GPU selection | Manual flag (`--gpu-backend cuda`) | Automatic via wgpu adapter enumeration |
+| Precision | Mixed (quantized on GPU) | F32 throughout |
+| MoE model support | ✅ | ❌ (use `--legacy` flag) |
+
+---
+
+## How It Works
+
+1. **Model load:** GGUF file is parsed and all weight tensors are read into host memory. The model architecture, layer count, vocabulary size, and context window are derived directly from the GGUF metadata — no hardcoded per-model constants.
+
+2. **GPU upload:** Quantized weight tensors are uploaded to GPU storage buffers. Airframe uses a bindless layout — all tensors for each transformer layer are packed into a single buffer, reducing GPU bind overhead.
+
+3. **Inference loop:** For each token position, Airframe dispatches WGSL compute shaders for dequantization, matrix multiplication, attention, and feed-forward computation. All arithmetic is performed in F32 on the GPU.
+
+4. **KV cache:** Keys and values for each layer are stored in a pre-allocated GPU buffer sized to `SHIMMY_MAX_CTX`. Context is managed statefully — past key/value pairs are reused across turns without re-computing.
+
+5. **Token sampling:** After the final layer, logits are transferred back to CPU and sampled using temperature + top-p.
+
+---
+
+## GPU Requirements
+
+Airframe runs on any GPU with a working WebGPU adapter:
+
+- **NVIDIA:** CUDA drivers expose a WebGPU adapter via wgpu's Vulkan backend (Linux/Windows) or dx12 (Windows)
+- **AMD:** RDNA 2+ with Vulkan drivers (Linux/Windows)
+- **Intel:** Integrated and Arc GPUs via Vulkan or DX12
+- **Apple Silicon:** Metal backend via wgpu (macOS)
+
+No CUDA toolkit, no Vulkan SDK, no Metal SDK installation required. The drivers themselves are sufficient.
+
+To see which adapter was selected:
+```bash
+./shimmy gpu-info
+```
+
+---
+
+## Startup Diagnostics
+
+At startup Shimmy logs a `[ARCH_REGISTRY]` block with the detected model spec:
+
+```
+[ARCH_REGISTRY] arch=llama layers=22 vocab=32000 kv_heads=4 head_dim=64
+[ARCH_REGISTRY] quantization=Q4_0 model_name=tinyllama
+[VRAM_BUDGET] kv_cache=88 MB output_head=128 MB total=216 MB limit=10500 MB — OK
+```
+
+After the first generation request, `[PREFILL_SANITY]` logs a quality signal:
+
+```
+[PREFILL_SANITY] ppl_est=12.4 entropy=3.21 norm=1.05 top1_prob=0.18
+```
+
+- `ppl_est` > 500 indicates a serious problem — likely a template mismatch, wrong quantization type, or GPU compute error
+- Normal range: ppl_est 5–50 for chat models
+
+---
+
+## Legacy llama.cpp Path
+
+The llama.cpp backend is still available for:
+- MoE models (Mixtral, DeepSeek-MoE)
+- LoRA adapter inference
+
+```bash
+# Force legacy engine
+SHIMMY_ENGINE_BACKEND=llama ./shimmy serve
+
+# Or with the flag
+./shimmy serve --legacy
+```
+
+The legacy path receives no new features. Airframe is the development focus.
+
+---
+
+## Limitations
+
+- **MoE models:** Not supported by Airframe. Use `--legacy`.
+- **Fused QKV tensors:** Phi-3.5-mini uses a fused QKV layout that Airframe does not yet support. Planned for a future release.
+- **Streaming decode speed:** Currently limited by per-token CPU/GPU round-trip for sampling. Batched generation is on the roadmap.
+- **Models requiring > 16 GB VRAM:** Untested — pending remote GPU validation.
