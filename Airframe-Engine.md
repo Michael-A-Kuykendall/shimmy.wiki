@@ -92,6 +92,27 @@ The legacy path receives no new features. Airframe is the development focus.
 
 ---
 
+## ⚡ TurboShimmy INT4 KV Cache
+
+New in **Airframe v0.2.1 / Shimmy v2.1.0**. TurboShimmy compresses the KV cache from F32 to per-head-vector INT4 entirely on the GPU, delivering ~7× less KV VRAM with no measurable quality loss at ctx≤2048.
+
+```bash
+# Enable TurboShimmy
+SHIMMY_KV_QUANT=int4 ./shimmy serve
+./shimmy serve --kv-quant int4
+```
+
+**VRAM savings (ctx=2048):**
+
+| Model | F32 KV | INT4 KV | Savings |
+|---|---|---|---|
+| TinyLlama 1.1B | 88 MB | ~13 MB | **~7×** |
+| Llama-3.2-3B | ~512 MB | ~72 MB | **~7×** |
+
+See the dedicated [TurboShimmy](TurboShimmy) page for full benchmark data, architecture details, and troubleshooting.
+
+---
+
 ## Limitations
 
 - **MoE models:** Not supported by Airframe. Use `--legacy`.

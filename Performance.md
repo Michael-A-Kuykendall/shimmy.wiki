@@ -26,6 +26,8 @@ Results on consumer hardware. Actual throughput depends on model size, quantizat
 
 Shimmy's memory footprint = model weights (VRAM) + KV cache (VRAM) + host process (~50–100 MB RAM).
 
+### Default (F32 KV cache)
+
 | Model | Quant | Weights VRAM | KV @ 2048 | KV @ 8192 |
 |---|---|---|---|---|
 | TinyLlama 1.1B | Q4_0 | ~638 MB | ~88 MB | ~352 MB |
@@ -33,6 +35,20 @@ Shimmy's memory footprint = model weights (VRAM) + KV cache (VRAM) + host proces
 | Llama-3.2-3B | Q4_K_M | ~1.9 GB | ~192 MB | ~768 MB |
 | phi-2 (2.7B) | Q4_K_M | ~1.7 GB | ~176 MB | ~704 MB |
 | Gemma-2-2B | Q4_K_M | ~1.6 GB | ~160 MB | ~640 MB |
+
+### ⚡ With TurboShimmy INT4 (`--kv-quant int4`) — *New in v2.1.0*
+
+~7× less KV cache VRAM across all models. Model weights are unchanged.
+
+| Model | Weights VRAM | KV @ 2048 (INT4) | KV @ 8192 (INT4) | Total @ 2048 |
+|---|---|---|---|---|
+| TinyLlama 1.1B | ~638 MB | **~13 MB** | **~50 MB** | **~651 MB** |
+| Llama-3.2-1B | ~770 MB | **~18 MB** | **~73 MB** | **~788 MB** |
+| Llama-3.2-3B | ~1.9 GB | **~72 MB** | **~288 MB** | **~1.97 GB** |
+| phi-2 (2.7B) | ~1.7 GB | **~25 MB** | **~100 MB** | **~1.73 GB** |
+| Gemma-2-2B | ~1.6 GB | **~23 MB** | **~91 MB** | **~1.62 GB** |
+
+Enable with `SHIMMY_KV_QUANT=int4` or `--kv-quant int4`. See [TurboShimmy](TurboShimmy) for full benchmark data and quality characteristics.
 
 ---
 

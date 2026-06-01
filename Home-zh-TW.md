@@ -33,6 +33,7 @@
 - [Airframe 引擎](Airframe-Engine-zh-TW) — GPU 推理引擎概述
 - [量化](Quantization-zh-TW) — GGUF 量化類型與反量化
 - [效能](Performance-zh-TW) — 基準測試與記憶體用量
+- [⚡ TurboShimmy INT4 KV](TurboShimmy-zh-TW) — 一行指令，約 7 倍顯示記憶體縮減，零品質損失 **（v2.1.0 新功能）**
 
 ## 🔧 維運
 

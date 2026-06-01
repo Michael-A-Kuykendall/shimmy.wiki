@@ -68,11 +68,34 @@ SHIMMY_BIND_ADDRESS=0.0.0.0 shimmy serve
 SHIMMY_VRAM_LIMIT_MB=8000 shimmy serve
 ```
 
+### `SHIMMY_KV_QUANT`
+
+啟用 KV 快取量化。設為 `int4` 可將 KV 快取顯示記憶體減少約 7 倍（TurboShimmy）。
+
+| 値 | 說明 |
+|----|------|
+| 未設定（預設） | F32 KV 快取，最高精度 |
+| `int4` | 逐頂向量 INT4 快取，約 7× 顯示記憶體節省 |
+
+```bash
+SHIMMY_KV_QUANT=int4 shimmy serve
+```
+
+詳見 [TurboShimmy](TurboShimmy-zh-TW)。
+
+### `SHIMMY_PREFILL_CHUNK`
+
+將預填充階段分塊以指定的 token 塊大小序列執行。Windows 上使用 INT4 KV 時，設為 `8` 可預防 GPU TDR 重置。
+
+```bash
+SHIMMY_PREFILL_CHUNK=8 shimmy serve --kv-quant int4
+```
+
+建議：Windows 上設為 `8`（穩定性最佳），生產 Linux 環境設為 `32`。
+
 ---
 
 ## 除錯環境變數
-
-### `SHIMMY_LOG_LEVEL`
 
 控制日誌詳細程度。可選值：`error`、`warn`、`info`（預設）、`debug`、`trace`。
 
@@ -118,8 +141,8 @@ shimmy serve [選項]
 | `--port <埠>` | 監聽埠 | `8080` |
 | `--model-path <路徑>` | GGUF 檔案路徑（優先於 `SHIMMY_BASE_GGUF`） | — |
 | `--workers <數量>` | 工作執行緒數 | CPU 核心數 |
-| `--legacy` | 強制使用 llama.cpp 後端 | 關閉 |
-
+| `--legacy` | 強制使用 llama.cpp 後端 | 關閉 || `--kv-quant <格式>` | KV 快取量化格式（`int4`） | — |
+| `--prefill-chunk <n>` | 預填充分塊大小（Windows TDR 防護用 `8`） | — |
 範例：
 
 ```bash

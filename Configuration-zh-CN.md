@@ -68,11 +68,34 @@ SHIMMY_BIND_ADDRESS=0.0.0.0 shimmy serve
 SHIMMY_VRAM_LIMIT_MB=8000 shimmy serve
 ```
 
+### `SHIMMY_KV_QUANT`
+
+启用 KV 缓存量化。设为 `int4` 可将 KV 缓存显存减少约 7 倍（TurboShimmy）。
+
+| 值 | 说明 |
+|----|------|
+| 未设置（默认） | F32 KV 缓存，最高精度 |
+| `int4` | 逐头向量 INT4 缓存，约 7× 显存节省 |
+
+```bash
+SHIMMY_KV_QUANT=int4 shimmy serve
+```
+
+详见 [TurboShimmy](TurboShimmy-zh-CN)。
+
+### `SHIMMY_PREFILL_CHUNK`
+
+将预填充阶段分块以指定的 token 块大小序列执行。Windows 上使用 INT4 KV 时，设为 `8` 可预防 GPU TDR 重置。
+
+```bash
+SHIMMY_PREFILL_CHUNK=8 shimmy serve --kv-quant int4
+```
+
+建议：Windows 上设为 `8`（稳定性最佳），生产 Linux 环境设为 `32`。
+
 ---
 
 ## 调试环境变量
-
-### `SHIMMY_LOG_LEVEL`
 
 控制日志详细程度。可选值：`error`、`warn`、`info`（默认）、`debug`、`trace`。
 
@@ -119,6 +142,8 @@ shimmy serve [选项]
 | `--model-path <路径>` | GGUF 文件路径（优先于 `SHIMMY_BASE_GGUF`） | — |
 | `--workers <数量>` | 工作线程数 | CPU 核心数 |
 | `--legacy` | 强制使用 llama.cpp 后端 | 关闭 |
+| `--kv-quant <格式>` | KV 缓存量化格式（`int4`） | — |
+| `--prefill-chunk <n>` | 预填充分块大小（Windows TDR 防护用 `8`） | — |
 
 示例：
 

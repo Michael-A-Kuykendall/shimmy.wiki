@@ -48,6 +48,13 @@ export SHIMMY_MAX_CTX=8192   # 8K context — YaRN activates automatically for m
 |---|---|---|
 | `SHIMMY_VRAM_LIMIT_MB` | `10500` | Soft VRAM cap in MB. Shimmy logs a warning and suggests a lower `SHIMMY_MAX_CTX` if the computed allocation exceeds this. |
 
+### KV Cache Compression (TurboShimmy)
+
+| Variable | Default | Description |
+|---|---|---|
+| `SHIMMY_KV_QUANT` | `f32` | KV cache quantization: `f32` (default) or `int4` ([TurboShimmy](TurboShimmy) — ~7× less KV VRAM) |
+| `SHIMMY_PREFILL_CHUNK` | `64` | Tokens processed per GPU dispatch during prefill. Reduce to `8` on Windows if you see GPU TDR resets on long prompts. |
+
 ### Debug / Logging
 
 | Variable | Default | Description |
@@ -80,6 +87,8 @@ shimmy serve [OPTIONS]
 | `--model-path <PATH>` | GGUF model path (alternative to `SHIMMY_BASE_GGUF`) |
 | `--workers <N>` | Worker threads (default: auto) |
 | `--max-connections <N>` | Max concurrent connections (default: 100) |
+| `--kv-quant <MODE>` | KV cache mode: `f32` (default) or `int4` ([TurboShimmy](TurboShimmy)) |
+| `--prefill-chunk <N>` | Tokens per prefill dispatch. Set to `8` on Windows to prevent TDR resets. |
 | `--legacy` | Force llama.cpp engine (required for MoE models) |
 
 ### Other Commands

@@ -172,3 +172,37 @@ When opening an issue, include:
 - The request you sent (curl command or code)
 
 [Open an Issue](https://github.com/Michael-A-Kuykendall/shimmy-private/issues)
+
+---
+
+## TurboShimmy (INT4 KV) Issues
+
+### Garbled output after enabling `--kv-quant int4`
+
+Disable INT4 first to confirm the model works normally:
+
+```bash
+SHIMMY_KV_QUANT=f32 ./shimmy serve
+```
+
+If F32 works but INT4 doesn't, [open an issue](https://github.com/Michael-A-Kuykendall/shimmy/issues) with `RUST_BACKTRACE=1` log output.
+
+### GPU resets / TDR crashes on Windows during long prompts
+
+Use `--prefill-chunk 8` to reduce per-dispatch GPU work:
+
+```bash
+./shimmy serve --kv-quant int4 --prefill-chunk 8
+```
+
+This is more common on older GPUs (GTX 10xx/16xx series) with short GPU timeout windows.
+
+### `[Airframe] GPU error:` appears during inference
+
+This is the Airframe v0.2.1 error handler. It means a GPU validation error occurred during a shader dispatch. Include the full error text when [filing a bug report](https://github.com/Michael-A-Kuykendall/shimmy/issues).
+
+### Prefill is slower with INT4
+
+Each prefill step runs two extra WGSL passes per layer (pack K and V). On most GPUs overhead is <5%. If prefill is noticeably slow, try `--prefill-chunk 32` (fewer total dispatches).
+
+See the [TurboShimmy](TurboShimmy) wiki page for full configuration reference.

@@ -118,6 +118,27 @@ shimmy serve --legacy
 SHIMMY_ENGINE_BACKEND=legacy shimmy serve
 ```
 
+---
+
+## ⚡ TurboShimmy INT4 KV 快取
+
+**Airframe v0.2.1 / Shimmy v2.1.0 新功能。** TurboShimmy 在 GPU 上將 KV 快取從 F32 壓縮為逐頂向量 INT4，在 ctx≤2048 時實現約 **7 倍** KV 顯示記憶體節省且無可測量品質損失。
+
+```bash
+# 啟用 TurboShimmy
+SHIMMY_KV_QUANT=int4 ./shimmy serve
+./shimmy serve --kv-quant int4
+```
+
+**顯示記憶體節省（ctx=2048）：**
+
+| 模型 | F32 KV | INT4 KV | 節省 |
+|---|---|---|---|
+| TinyLlama 1.1B | 88 MB | ~13 MB | **約 7 倍** |
+| Llama-3.2-3B | ~512 MB | ~72 MB | **約 7 倍** |
+
+詳細基準資料、架構說明和故障排查，請參閱專題頁面 [TurboShimmy](TurboShimmy-zh-TW)。
+
 **何時使用 `--legacy`：**
 - 混合專家（MoE）架構模型
 - 需要特定 llama.cpp 功能的場景

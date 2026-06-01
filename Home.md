@@ -31,6 +31,7 @@
 - [Airframe Engine](Airframe-Engine) — GPU inference engine overview
 - [Quantization](Quantization) — GGUF quantization types and dequantization
 - [Performance](Performance) — benchmarks and memory usage
+- [⚡ TurboShimmy INT4 KV](TurboShimmy) — ~7× less KV VRAM, one flag, zero quality loss **(NEW v2.1.0)**
 
 ## 🔧 Operations
 

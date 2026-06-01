@@ -225,3 +225,42 @@ cargo build --release --bin shimmy
 5. **使用的 GGUF 文件名**
 6. **`SHIMMY_MAX_CTX` 设置**（如有）
 7. **复现步骤**
+
+---
+
+## TurboShimmy（INT4 KV）问题
+
+### 启用 INT4 后输出乱码或重复
+
+**症状：** 生成内容乱码、重复卡顿或明显质量下降。
+
+**诊断：** 关闭 INT4 对比：
+
+```bash
+# 不设置 SHIMMY_KV_QUANT，正常运行
+shimmy serve
+```
+
+如果关闭 INT4 后正常，请[提交 Issue](https://github.com/Michael-A-Kuykendall/shimmy/issues)并附上 `shimmy gpu-info` 输出。
+
+### Windows GPU TDR 重置（黑屏 / 驱动崩溃）
+
+**症状：** Windows 在预填充期间重置 GPU 驱动。
+
+**修复：** 启用预填充分块：
+
+```bash
+SHIMMY_KV_QUANT=int4 shimmy serve --prefill-chunk 8
+```
+
+将整个预填充过程分为小块，避免运行过长。也可设置环境变量：`SHIMMY_PREFILL_CHUNK=8`。
+
+### GPU 错误处理器输出
+
+**症状：** 日志显示 GPU 错误但服务仍在运行。
+
+**说明：** 这是预期行为。Airframe 配置了错误渐进处理器——GPU 错误会被记录，服务会尝试恢复而非直接崩溃。频繁出现同一错误才需要处理。
+
+### 预填充速度明显变慢
+
+**原因：** 设置 `--prefill-chunk 8` 开错了 GPU 流水线。在 Linux 上不需要此限制时，可使用 `--prefill-chunk 32` 平衡稳定性与速度。
