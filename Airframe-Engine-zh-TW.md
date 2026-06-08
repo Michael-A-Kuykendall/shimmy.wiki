@@ -108,15 +108,17 @@ KV 快取初始化後輸出，顯示顯示記憶體分配情況：
 
 ---
 
-## 舊版 llama.cpp 路徑
+## 舊版 llama.cpp 路徑（歷史存檔）
 
-對於 Airframe 尚不支援的模型（如 MoE 架構），可以切換到 llama.cpp 後端：
+llama.cpp 後端已於 v2.0 移除，Airframe 是唯一的推理路徑。
+
+如需使用 llama.cpp，可切換至歷史存檔標籤：
 
 ```bash
-shimmy serve --legacy
-# 或
-SHIMMY_ENGINE_BACKEND=legacy shimmy serve
+git checkout archive/llama-cpp-era-v1.9.0
 ```
+
+`--legacy` 旗標與 `SHIMMY_ENGINE_BACKEND=llama` 已不再有效。
 
 ---
 
@@ -139,10 +141,7 @@ SHIMMY_KV_QUANT=int4 ./shimmy serve
 
 詳細基準資料、架構說明和故障排查，請參閱專題頁面 [TurboShimmy](TurboShimmy-zh-TW)。
 
-**何時使用 `--legacy`：**
-- 混合專家（MoE）架構模型
-- 需要特定 llama.cpp 功能的場景
-- 除錯時對比兩個後端的輸出
+> **注意：** `--legacy` 與 llama.cpp 後端已於 v2.0 移除。如需 llama.cpp，請切換至 `archive/llama-cpp-era-v1.9.0`。
 
 ---
 
@@ -150,7 +149,7 @@ SHIMMY_KV_QUANT=int4 ./shimmy serve
 
 | 限制 | 說明 |
 |------|------|
-| 混合專家（MoE）模型 | 不支援，請使用 `--legacy` |
+| 混合專家（MoE）模型 | 暫不支援，歷史 llama.cpp 路徑存檔於 `archive/llama-cpp-era-v1.9.0` |
 | 融合 QKV 注意力投影 | 部分模型（如 Phi-3）將 Q/K/V 合併為單一張量，目前不支援 |
 | 超大模型 | 權重超過約 2.1 GB 時，緩衝區綁定可能失敗（WebGPU 限制） |
 | 並發請求 | 序列處理，不支援真正的並行推理 |

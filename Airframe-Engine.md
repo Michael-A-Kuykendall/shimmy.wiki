@@ -74,21 +74,17 @@ After the first generation request, `[PREFILL_SANITY]` logs a quality signal:
 
 ---
 
-## Legacy llama.cpp Path
+## Legacy llama.cpp Path (Historical)
 
-The llama.cpp backend is still available for:
-- MoE models (Mixtral, DeepSeek-MoE)
-- LoRA adapter inference
+The llama.cpp backend was removed in v2.0. Airframe is the only inference path.
+
+Users who need llama.cpp can check out the historical archive tag:
 
 ```bash
-# Force legacy engine
-SHIMMY_ENGINE_BACKEND=llama ./shimmy serve
-
-# Or with the flag
-./shimmy serve --legacy
+git checkout archive/llama-cpp-era-v1.9.0
 ```
 
-The legacy path receives no new features. Airframe is the development focus.
+The `--legacy` flag and `SHIMMY_ENGINE_BACKEND=llama` are no longer active.
 
 ---
 
@@ -115,7 +111,7 @@ See the dedicated [TurboShimmy](TurboShimmy) page for full benchmark data, archi
 
 ## Limitations
 
-- **MoE models:** Not supported by Airframe. Use `--legacy`.
+- **MoE models:** Not yet supported by Airframe. Historical llama.cpp path is archived at `archive/llama-cpp-era-v1.9.0`.
 - **Fused QKV tensors:** Phi-3.5-mini uses a fused QKV layout that Airframe does not yet support. Planned for a future release.
 - **Streaming decode speed:** Currently limited by per-token CPU/GPU round-trip for sampling. Batched generation is on the roadmap.
 - **Models requiring > 16 GB VRAM:** Untested — pending remote GPU validation.
