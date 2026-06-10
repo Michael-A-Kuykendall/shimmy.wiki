@@ -124,7 +124,7 @@ git checkout archive/llama-cpp-era-v1.9.0
 
 ## ⚡ TurboShimmy INT4 KV 快取
 
-**Airframe v0.2.1 / Shimmy v2.1.0 新功能。** TurboShimmy 在 GPU 上將 KV 快取從 F32 壓縮為逐頂向量 INT4，在 ctx≤2048 時實現約 **7 倍** KV 顯示記憶體節省且無可測量品質損失。
+**Airframe v0.2.2 / Shimmy v2.1.0 新功能。** TurboShimmy 在 GPU 上將 KV 快取從 F32 壓縮為逐頂向量 INT4，在 ctx≤2048 時實現約 **7 倍** KV 顯示記憶體節省且無可測量品質損失。
 
 ```bash
 # 啟用 TurboShimmy
@@ -150,7 +150,7 @@ SHIMMY_KV_QUANT=int4 ./shimmy serve
 | 限制 | 說明 |
 |------|------|
 | 混合專家（MoE）模型 | 暫不支援，歷史 llama.cpp 路徑存檔於 `archive/llama-cpp-era-v1.9.0` |
-| 融合 QKV 注意力投影 | 部分模型（如 Phi-3）將 Q/K/V 合併為單一張量，目前不支援 |
+| 融合 QKV 注意力投影 | Phi-3 / Phi-3.5 系列使用融合 QKV 張量，v0.2.2 起已完整支援 |
 | 超大模型 | 權重超過約 2.1 GB 時，緩衝區綁定可能失敗（WebGPU 限制） |
 | 並發請求 | 序列處理，不支援真正的並行推理 |
 | 串流解碼速度 | 受 GPU 顯示記憶體頻寬限制，小型模型約 20–60 tokens/s |

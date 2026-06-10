@@ -10,13 +10,26 @@ Shimmy 直接執行 GGUF 格式的模型檔案。本頁列出了經過 GPU 數�
 
 以下模型已在 RTX 3060 12 GB 上完成量化驗證和推理冒煙測試：
 
+v0.2.2 更新：Qwen2、Qwen3、Gemma 及 DeepSeek 系列現已完整支援。
+
 | 檔案名稱 | 架構 | 大小 | 原生上下文 |
 |--------|------|------|-----------|
 | `TinyLlama-1.1B-Chat-v1.0.Q4_0.gguf` | llama | 609 MB | 2048 |
 | `Llama-3.2-1B-Instruct-Q4_K_M.gguf` | llama | 771 MB | 131072 |
 | `Llama-3.2-3B-Instruct-Q4_K_M.gguf` | llama | 1.9 GB | 131072 |
-| `phi-2.Q4_K_M.gguf` | phi2 | 1.7 GB | 2048 |
+| `qwen2-0_5b-instruct-q4_k_m.gguf` | qwen2 | 379 MB | 32768 |
+| `qwen2-1_5b-instruct-q4_k_m.gguf` | qwen2 | 940 MB | 32768 |
+| `qwen2-7b-instruct-q4_k_m.gguf` | qwen2 | 4.5 GB | 32768 |
+| `Qwen3-0.6B-Q4_K_M.gguf` | qwen3 | 378 MB | 32768 |
+| `Qwen3-1.7B-Q4_K_M.gguf` | qwen3 | 1.2 GB | 32768 |
+| `Qwen3-4B-Q4_K_M.gguf` | qwen3 | 2.4 GB | 32768 |
+| `Qwen3-8B-Q4_K_M.gguf` | qwen3 | 4.8 GB | 32768 |
+| `deepseek-llm-7b-chat.Q4_K_M.gguf` | llama | 4.0 GB | 4096 |
+| `deepseek-coder-6.7b-instruct.Q4_K_M.gguf` | llama | 3.9 GB | 16384 |
 | `gemma-2-2b-it-Q4_K_M.gguf` | gemma2 | 1.6 GB | 8192 |
+| `gemma-2-9b-it-Q4_K_M.gguf` | gemma2 | 5.5 GB | 8192 |
+| `phi-2.Q4_K_M.gguf` | phi2 | 1.7 GB | 2048 |
+| `Phi-3.5-mini-instruct.Q4_K_M.gguf` | phi3 | 2.3 GB | 4096 |
 | `starcoder2-3b-Q4_K_M.gguf` | starcoder2 | 1.8 GB | 16384 |
 | `gpt2.Q4_K_M.gguf` | gpt2 | 108 MB | 僅補全，非指令模型 |
 
@@ -24,16 +37,14 @@ Shimmy 直接執行 GGUF 格式的模型檔案。本頁列出了經過 GPU 數�
 
 ---
 
-## 路線圖中更大的模型
+## 路線圖——超大型模型
 
-以下模型正在評估中，需要更多記憶體或待解決的架構問題：
+以下模型需要專用雲端 GPU（>16 GB 顯存）進行驗證：
 
 | 檔案名稱 | 狀態 | 說明 |
 |--------|------|------|
-| `deepseek-coder-6.7b-instruct.Q4_K_M.gguf` | 待驗證 | 約 3.9 GB，需確認 VRAM 預算 |
-| `deepseek-llm-7b-chat.Q4_K_M.gguf` | 待驗證 | 約 4.0 GB，需確認 VRAM 預算 |
-| `qwen2-7b-instruct-q4_k_m.gguf` | 待驗證 | 約 4.4 GB，Qwen2 架構待完整驗證 |
-| `Phi-3.5-mini-instruct.Q4_K_M.gguf` | 不支援 | 融合 QKV 注意力投影，伺服器會崩潰 |
+| `mixtral-8x7b-instruct-v0.1.Q4_K_M.gguf` | 待驗證 | 約 26 GB，需雲端 GPU |
+| `qwen2.5-coder-32b-instruct-q4_k_m.gguf` | 待驗證 | 約 19 GB，需雲端 GPU |
 
 ---
 
@@ -58,13 +69,14 @@ Shimmy 的 Airframe 引擎原生支援以下量化格式：
 
 | 架構名稱 | 代表模型 | 備註 |
 |--------|---------|------|
-| `llama` | TinyLlama, Llama-3.2 系列 | 完整支援，包括 RoPE 縮放 |
+| `llama` | TinyLlama, Llama-3.2, DeepSeek 系列 | 完整支援，包括 RoPE 縮放 |
+| `qwen2` | Qwen2 0.5B–7B | ✅ v0.2.2 已完整支援 |
+| `qwen3` | Qwen3 0.6B–8B | ✅ v0.2.2 已完整支援 |
+| `gemma2` | Gemma-2 2B/9B | ✅ v0.2.2 已完整支援 |
 | `phi2` | Phi-2 | 完整支援 |
-| `gemma2` | Gemma-2-2B | 完整支援 |
+| `phi3` | Phi-3, Phi-3.5 | ✅ v0.2.2 已完整支援 |
 | `starcoder2` | StarCoder2-3B | 完整支援 |
 | `gpt2` | GPT-2 | 僅補全，無對話模板 |
-| `qwen2` | Qwen2 系列 | 基礎支援，7B 模型待驗證 |
-| `phi3` | Phi-3 系列 | **不支援**：融合 QKV 張量會導致崩潰 |
 
 ---
 

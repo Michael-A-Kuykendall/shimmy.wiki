@@ -31,12 +31,13 @@
 - [Airframe Engine](Airframe-Engine) — GPU inference engine overview
 - [Quantization](Quantization) — GGUF quantization types and dequantization
 - [Performance](Performance) — benchmarks and memory usage
-- [⚡ TurboShimmy INT4 KV](TurboShimmy) — ~7× less KV VRAM, one flag, zero quality loss **(NEW v2.1.0)**
+- [⚡ TurboShimmy INT4 KV](TurboShimmy) — ~7× less KV VRAM, one flag, zero quality loss **(v2.1.0+)**
 
 ## 🔧 Operations
 
 - [Troubleshooting](Troubleshooting) — common errors and fixes
 - [Migration from v1.x](Migration-v2) — breaking changes and upgrade guide
+- [Supported Models](Supported-Models) — updated for v2.2: Qwen3, Qwen2, Gemma-2, Phi-3 all verified
 
 ---
 

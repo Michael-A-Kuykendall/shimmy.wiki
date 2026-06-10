@@ -2,7 +2,7 @@
 
 # Airframe Engine
 
-Airframe is the GPU inference engine powering Shimmy v2.0. It is written entirely in Rust with WGSL compute shaders running via WebGPU (wgpu).
+Airframe is the GPU inference engine powering Shimmy. It is written entirely in Rust with WGSL compute shaders running via WebGPU (wgpu).
 
 ---
 
@@ -10,14 +10,14 @@ Airframe is the GPU inference engine powering Shimmy v2.0. It is written entirel
 
 Previous versions of Shimmy used llama.cpp as the inference backend. Airframe replaces it with a pure-Rust implementation that removes all C++ toolchain requirements and brings GPU acceleration to any machine with a WebGPU-capable adapter.
 
-| | llama.cpp (v1.x) | Airframe (v2.0) |
+| | llama.cpp (v1.x) | Airframe (v2.2) |
 |---|---|---|
 | Language | C++ + Rust FFI | Pure Rust |
 | GPU API | CUDA / Vulkan / OpenCL / MLX | WebGPU (wgpu) |
 | Build requirement | C++ toolchain, GPU SDKs | `cargo build` only |
 | GPU selection | Manual flag (`--gpu-backend cuda`) | Automatic via wgpu adapter enumeration |
-| Precision | Mixed (quantized on GPU) | F32 throughout |
-| MoE model support | ✅ | ❌ (use `--legacy` flag) |
+| Precision | Mixed (quantized weights on GPU, F32 compute) | F32 compute throughout |
+| MoE model support | Partial (dense layers) | Partial (dense layers) |
 
 ---
 
@@ -90,7 +90,7 @@ The `--legacy` flag and `SHIMMY_ENGINE_BACKEND=llama` are no longer active.
 
 ## ⚡ TurboShimmy INT4 KV Cache
 
-New in **Airframe v0.2.1 / Shimmy v2.1.0**. TurboShimmy compresses the KV cache from F32 to per-head-vector INT4 entirely on the GPU, delivering ~7× less KV VRAM with no measurable quality loss at ctx≤2048.
+New in **Airframe v0.2.2 / Shimmy v2.1.0**. TurboShimmy compresses the KV cache from F32 to per-head-vector INT4 entirely on the GPU, delivering ~7× less KV VRAM with no measurable quality loss at ctx≤2048.
 
 ```bash
 # Enable TurboShimmy
@@ -112,6 +112,6 @@ See the dedicated [TurboShimmy](TurboShimmy) page for full benchmark data, archi
 ## Limitations
 
 - **MoE models:** Not yet supported by Airframe. Historical llama.cpp path is archived at `archive/llama-cpp-era-v1.9.0`.
-- **Fused QKV tensors:** Phi-3.5-mini uses a fused QKV layout that Airframe does not yet support. Planned for a future release.
+- **Fused QKV tensors:** Phi-3 and Phi-3.5 use a fused QKV layout. Supported in Airframe v0.2.2. Planned for a future release.
 - **Streaming decode speed:** Currently limited by per-token CPU/GPU round-trip for sampling. Batched generation is on the roadmap.
 - **Models requiring > 16 GB VRAM:** Untested — pending remote GPU validation.
