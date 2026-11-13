@@ -1,75 +1,39 @@
-# Shimmy Wiki
+# Shimmy Wiki — Current Release
 
-Welcome to the **Shimmy** documentation wiki - your comprehensive guide to the 5MB Ollama alternative.
+> **Current releases (November 12, 2026):** [Shimmy 2.6.7](https://github.com/Michael-A-Kuykendall/shimmy/releases/tag/v2.6.7) and [Airframe 0.4.6](https://github.com/Michael-A-Kuykendall/airframe/releases/tag/v0.4.6). This wiki contains older pages originally written for previous architectures. Use the maintained repository documentation below for current behavior; do not use the old MoE, llama.cpp, MLX, Vision, or unversioned binary-install instructions as support claims.
 
-## 🚀 Quick Navigation
+Shimmy is an Apache-2.0 local GGUF inference server/CLI powered by the Airframe Rust/WGSL GPU engine. It exposes a **selected** OpenAI-compatible API; it is **not** a complete drop-in replacement for every OpenAI SDK or endpoint.
 
-### Getting Started
-- [Installation Guide](Installation-Guide) - Install shimmy on all platforms
-- [Quick Start](Quick-Start) - Get running in 5 minutes
-- [Configuration](Configuration) - Configure shimmy for your needs
+## Install the released version
 
-### Features
-- [GPU Support](GPU-Support) - CUDA, Metal, and MOE hybrid acceleration
-- MOE Support - Mixture of Experts CPU/GPU offloading *(documentation coming soon)*
-- Model Filtering - Smart LLM-only model discovery *(documentation coming soon)*
-- OpenAI API - Full compatibility with existing tools *(documentation coming soon)*
+With a Rust toolchain and the appropriate platform dependencies:
 
-### 🔬 Shimmy Vision (NEW)
-- [Shimmy Vision](Shimmy-Vision) - Local AI vision API overview
-- [Quick Start](Shimmy-Vision-Quick-Start) - Get Vision running in 5 minutes
-- [API Reference](Shimmy-Vision-API) - Complete endpoint documentation
-- [Analysis Modes](Shimmy-Vision-Modes) - OCR, Layout, Web, Brief, Full
-- [Troubleshooting](Shimmy-Vision-Troubleshooting) - Common issues and solutions
-
-### Development
-- [Building from Source](Building-from-Source) - Compile shimmy yourself
-- [Contributing](Contributing) - How to contribute to shimmy
-- [Architecture](Architecture) - Technical architecture overview
-- [Release Process](Release-Process) - How releases are created
-
-### Troubleshooting
-- [Common Issues](Common-Issues) - Solutions to common problems
-- [Performance Tuning](Performance-Tuning) - Optimize shimmy performance
-- [Model Loading Issues](Model-Loading-Issues) - Fix model discovery problems
-
-## 🎯 What is Shimmy?
-
-Shimmy is a **lightweight Ollama alternative** that provides:
-
-- ✅ **OpenAI API compatibility** - drop-in replacement for existing tools
-- ✅ **MOE CPU offloading** - run 70B+ models on consumer hardware
-- ✅ **Smart model filtering** - automatically excludes non-LLM models
-- ✅ **Multi-GPU support** - CUDA, Metal, Vulkan, OpenCL acceleration
-- ✅ **Release gate quality** - 6-gate validation ensures reliability
-- ✅ **Cross-platform** - Windows, macOS, Linux binaries
-- ✅ **Lightweight** - sub-10MB binary vs 500MB+ alternatives
-- ✅ **Vision API** - AI-powered OCR, layout analysis, web scraping
-
-## 📦 Quick Install
-
-```bash
-# Linux/macOS
-curl -L https://github.com/Michael-A-Kuykendall/shimmy/releases/latest/download/shimmy -o shimmy
-chmod +x shimmy
-
-# Windows
-curl -L https://github.com/Michael-A-Kuykendall/shimmy/releases/latest/download/shimmy.exe -o shimmy.exe
-
-# With Rust/Cargo (recommended - includes MOE)
-cargo install shimmy --features moe
-
-# CUDA + MOE for NVIDIA GPUs
-cargo install shimmy --features llama-cuda,moe
+```sh
+cargo install shimmy --version 2.6.7 --locked
+shimmy --version
 ```
 
-## 🔗 External Links
+For verified native Linux x86-64/ARM64, Windows x86-64, or macOS ARM64 downloads and checksums, use the [native installation guide](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/BINARY_INSTALL.md). For the versioned Linux AMD64/ARM64 container, use `ghcr.io/michael-a-kuykendall/shimmy:2.6.7` and follow the [Docker guide](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/README-DOCKER.md). The `latest` GHCR tag was **not** changed to 2.6.7. Custom [Homebrew and Scoop instructions](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/BINARY_INSTALL.md) are available; no npm release was made.
 
-- [GitHub Repository](https://github.com/Michael-A-Kuykendall/shimmy)
-- [Latest Release](https://github.com/Michael-A-Kuykendall/shimmy/releases/latest)
-- [Issue Tracker](https://github.com/Michael-A-Kuykendall/shimmy/issues)
-- [VS Code Extension](https://marketplace.visualstudio.com/items?itemName=MichaelKuykendall.shimmy-vscode)
+## Maintained documentation
 
----
+- [Quickstart and verified model setup](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/quickstart.md)
+- [Supported models, exact fixtures and unsupported configurations](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/SUPPORTED_MODELS.md)
+- [Numerical and platform certification](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/CERTIFICATION.md)
+- [API routes and response semantics](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/API.md)
+- [Authentication and browser-origin configuration](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/CONFIGURATION.md)
+- [Deployment and versioned GHCR](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/README-DOCKER.md)
+- [Current release notes](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/CHANGELOG.md)
+- [Security policy](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/SECURITY.md)
+- [Licensing and the libfse 0.1.4 additional Apache-2.0 grant](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/LICENSING.md)
+- [简体中文](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/zh-CN/README.md) · [繁體中文](https://github.com/Michael-A-Kuykendall/shimmy/blob/main/docs/zh-TW/README.md)
 
-*📝 This wiki is automatically maintained and updated with each release.*
+## Certified scope and limitations
+
+The **released Shimmy 2.6.7 / Airframe 0.4.6** includes the Apple M1 (Virtual) / Apple Paravirtual Metal corrections, with **198/198 full-logit numerical comparisons** passing the frozen reference gates. This is **not** physical M4 certification: **physical M4 remains NOT_RUN**. Qwen3.5 execution, DGX Spark GPU inference, INT4 KV, experimental kernels, MoE, hybrid-recurrent and multimodal execution are **not** certified or are unsupported by this release. WSL GPU stability remains under investigation. Native installation/CLI success does not certify every platform's GPU inference.
+
+## Earlier wiki pages
+
+The older **GPU Support**, **Installation Guide**, and **Shimmy Vision** wiki pages reflect historical implementations or proposals. Their older `--features moe`, `--features llama-cuda,moe`, MLX, generic model-family and Vision instructions should **not** be used for 2.6.7. Follow the maintained documentation links above instead.
+
+[GitHub issues](https://github.com/Michael-A-Kuykendall/shimmy/issues) · [Project repository](https://github.com/Michael-A-Kuykendall/shimmy)
